@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Africa Schools Online</title>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --primary: #003366;
+            --secondary: #FFC107;
+            --accent: #20C997;
+            --background-light: #0c3761;
+            --background-dark: #101922;
+            --text-light: #343A40;
+            --text-dark: #F8F9FA;
+        }
+        
+        body {
+            font-family: 'Public Sans', sans-serif;
+            background-color: var(--background-light);
+            color: var(--text-light);
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 51, 102, 0.1);
+        }
+        
+        .contact-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+        }
+        
+        .faq-item {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-item:hover {
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-background-light">
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white shadow-sm py-4">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-primary text-3xl">school</span>
+                <h2 class="text-primary text-lg font-bold">Africa Schools Online</h2>
+            </div>
+            <nav class="hidden md:flex gap-6">
+    <a href="index.html" class="text-gray-600 hover:text-primary transition-colors">Home</a>
+    <a href="universities.html" class="text-gray-600 hover:text-primary transition-colors">Universities</a>
+    <a href="test-prep.html" class="text-gray-600 hover:text-primary transition-colors">Test Prep</a>
+    <a href="programs.html" class="text-gray-600 hover:text-primary transition-colors">Programs</a>
+    <a href="about.html" class="text-gray-600 hover:text-primary transition-colors">About Us</a>
+    <a href="contact.html" class="text-primary font-medium">Contact</a> <!-- Current page gets primary color -->
+</nav>
+            <a href="contact.html" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-blue-800 transition-colors flex items-center gap-2">
+                <span class="material-symbols-outlined">rocket_launch</span>
+                Apply Now
+            </a>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="py-16 bg-gradient-to-r from-primary to-red-800 text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-black mb-4">Contact Us</h1>
+            <p class="text-xl max-w-3xl mx-auto">Get in touch with our education advisors. We're here to answer your questions and guide you through your study abroad journey.</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Contact Form -->
+                <div class="contact-card">
+                    <h2 class="text-2xl font-bold text-primary mb-6">Send us a Message</h2>
+                    <form class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="first-name" class="block text-sm font-medium text-gray-700 mb-2">First Name</label>
+                                <input type="text" id="first-name" class="form-input" required>
+                            </div>
+                            <div>
+                                <label for="last-name" class="block text-sm font-medium text-gray-700 mb-2">Last Name</label>
+                                <input type="text" id="last-name" class="form-input" required>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                            <input type="email" id="email" class="form-input" required>
+                        </div>
+                        
+                        <div>
+                            <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
+                            <input type="tel" id="phone" class="form-input">
+                        </div>
+                        
+                        <div>
+                            <label for="country" class="block text-sm font-medium text-gray-700 mb-2">Country of Residence</label>
+                            <select id="country" class="form-input">
+                                <option value="">Select your country</option>
+                                <option value="ghana">Ghana</option>
+                                <option value="nigeria">Nigeria</option>
+                                <option value="kenya">Kenya</option>
+                                <option value="south-africa">South Africa</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label for="interest" class="block text-sm font-medium text-gray-700 mb-2">Area of Interest</label>
+                            <select id="interest" class="form-input">
+                                <option value="">Select your interest</option>
+                                <option value="undergraduate">Undergraduate Programs</option>
+                                <option value="postgraduate">Postgraduate Programs</option>
+                                <option value="scholarships">Scholarships</option>
+                                <option value="consultation">Free Consultation</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-700 mb-2">Message</label>
+                            <textarea id="message" rows="5" class="form-input" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-primary text-white py-3 rounded-lg font-bold hover:bg-blue-800 transition-colors">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Contact Information -->
+                <div>
+                    <h2 class="text-2xl font-bold text-primary mb-6">Get in Touch</h2>
+                    
+                    <div class="space-y-6 mb-8">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+                                <span class="material-symbols-outlined text-primary">location_on</span>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-primary mb-1">Our Office</h3>
+                                <p class="text-gray-600">123 Education Avenue<br>Accra, Ghana</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+                                <span class="material-symbols-outlined text-primary">mail</span>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-primary mb-1">Email Us</h3>
+                                <p class="text-gray-600">info@africaschoolsonline.com<br>admissions@africaschoolsonline.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+                                <span class="material-symbols-outlined text-primary">call</span>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-primary mb-1">Call Us</h3>
+                                <p class="text-gray-600">+233 123 456 789<br>+233 987 654 321</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+                                <span class="material-symbols-outlined text-primary">schedule</span>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-primary mb-1">Office Hours</h3>
+                                <p class="text-gray-600">Monday - Friday: 8:00 AM - 6:00 PM<br>Saturday: 9:00 AM - 1:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- FAQ Section -->
+                    <div class="contact-card">
+                        <h3 class="text-xl font-bold text-primary mb-4">Frequently Asked Questions</h3>
+                        
+                        <div class="space-y-4">
+                            <div class="faq-item">
+                                <h4 class="font-medium text-primary mb-1">How much does your service cost?</h4>
+                                <p class="text-sm text-gray-600">Our advisory services are completely free for students. We're compensated by our partner universities.</p>
+                            </div>
+                            
+                            <div class="faq-item">
+                                <h4 class="font-medium text-primary mb-1">How long does the application process take?</h4>
+                                <p class="text-sm text-gray-600">The entire process typically takes 3-6 months, depending on the university and program requirements.</p>
+                            </div>
+                            
+                            <div class="faq-item">
+                                <h4 class="font-medium text-primary mb-1">Do you help with visa applications?</h4>
+                                <p class="text-sm text-gray-600">Yes, we provide comprehensive guidance on visa applications and required documentation.</p>
+                            </div>
+                        </div>
+                        
+                        <a href="#" class="text-primary hover:text-blue-800 font-medium text-sm flex items-center gap-1 mt-4">
+                            View All FAQs
+                            <span class="material-symbols-outlined text-base">arrow_forward</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="py-16 bg-background-light">
+        <div class="container mx-auto px-4">
+            <div class="contact-card">
+                <h2 class="text-2xl font-bold text-primary mb-6 text-center">Visit Our Office</h2>
+                <div class="bg-gray-200 rounded-lg h-64 flex items-center justify-center">
+                    <div class="text-center">
+                        <span class="material-symbols-outlined text-4xl text-gray-400 mb-2">map</span>
+                        <p class="text-gray-600">Interactive map would be embedded here</p>
+                        <p class="text-sm text-gray-500 mt-2">123 Education Avenue, Accra, Ghana</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 bg-primary text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-4">Need Immediate Assistance?</h2>
+            <p class="text-xl mb-8 max-w-2xl mx-auto">Book a free consultation with our education advisors to discuss your study abroad options.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button class="bg-secondary text-primary px-6 py-3 rounded-lg font-bold hover:bg-yellow-500 transition-colors">
+                    Book Free Consultation
+                </button>
+                <button class="bg-transparent border-2 border-white text-white px-6 py-3 rounded-lg font-bold hover:bg-white/10 transition-colors">
+                    Call Now: +233 123 456 789
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <span class="material-symbols-outlined text-secondary">school</span>
+                        <h3 class="font-bold text-lg">Africa Schools Online</h3>
+                    </div>
+                    <p class="text-gray-400">Your gateway to world-class education opportunities across the globe.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="index.html" class="hover:text-white transition-colors">Home</a></li>
+                        <li><a href="universities.html" class="hover:text-white transition-colors">Universities</a></li>
+                        <li><a href="programs.html" class="hover:text-white transition-colors">Programs</a></li>
+                        <li><a href="about.html" class="hover:text-white transition-colors">About Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Contact Info</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-sm">mail</span>
+                            info@africaschoolsonline.com
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-sm">call</span>
+                            +233 123 456 789
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-sm">location_on</span>
+                            123 Education Ave, Accra
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Follow Us</h4>
+                    <div class="flex gap-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">Facebook</a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">Twitter</a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">Instagram</a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">LinkedIn</a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 Africa Schools Online. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple FAQ toggle functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const faqItems = document.querySelectorAll('.faq-item');
+            
+            faqItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    // Toggle active state
+                    this.classList.toggle('bg-blue-50');
+                    this.classList.toggle('border-primary');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

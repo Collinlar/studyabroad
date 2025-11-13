@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASO: Your Global Education Partner</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Lucide Icons for aesthetic elements -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Configure Tailwind to use Inter font and custom colors -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        :root {
+            --color-primary: #1e40af; /* Blue 700 */
+            --color-accent: #f59e0b; /* Amber 500 */
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        /* Custom class for the Hero background effect */
+        .hero-bg {
+            background-image: url('https://placehold.co/1920x800/60a5fa/ffffff?text=Diverse+Students+on+Global+Campus');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="sticky top-0 z-50 bg-white shadow-lg">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <!-- Logo (Left) -->
+            <a href="#hero" class="text-2xl font-extrabold text-blue-800 tracking-tight">
+                ASO <span class="text-amber-500 text-base font-medium hidden sm:inline-block">: Your Global Education Partner</span>
+            </a>
+
+            <!-- Navigation Links (Right) -->
+            <nav class="space-x-4 sm:space-x-8">
+                <a href="#about" class="text-gray-600 hover:text-blue-600 transition duration-150 font-medium">About Us</a>
+                <a href="#programs" class="text-gray-600 hover:text-blue-600 transition duration-150 font-medium">Programs</a>
+                <a href="#process" class="text-gray-600 hover:text-blue-600 transition duration-150 font-medium">Services</a>
+                <a href="#contact" class="text-gray-600 hover:text-blue-600 transition duration-150 font-medium">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 1. Hero Section (Image Background with CTA) -->
+    <section id="hero" class="hero-bg h-screen flex items-center justify-center text-white p-4">
+        <!-- Overlay for better text readability -->
+        <div class="absolute inset-0 bg-blue-900 bg-opacity-60"></div>
+        
+        <div class="z-10 text-center max-w-4xl px-4">
+            <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold mb-4 leading-tight">
+                Unlock Your Future: Study Anywhere in the World.
+            </h1>
+            <p class="text-lg sm:text-xl font-light mb-10 mt-4 max-w-2xl mx-auto">
+                Stop dreaming and start packing. We simplify the entire journey, from application to visa to arrival. Your global education starts here.
+            </p>
+            
+            <!-- Primary CTA Button -->
+            <a href="#process" class="inline-flex items-center justify-center px-8 py-4 text-lg font-bold text-blue-900 bg-amber-500 rounded-full shadow-2xl hover:bg-amber-400 transition duration-300 transform hover:scale-105">
+                Get Started
+                <i data-lucide="arrow-right" class="ml-2 w-5 h-5"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- 2. University Trust Section (Partner Logos) -->
+    <section id="trust" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl font-bold text-gray-800 mb-10">Partnerships You Can Trust.</h2>
+            <p class="text-gray-600 mb-8">Proudly connecting students with prestigious institutions worldwide.</p>
+            
+            <div class="flex flex-wrap justify-center items-center gap-8 sm:gap-12 lg:gap-16">
+                <!-- Placeholder University Logos (Used simple text logos for a single-file implementation) -->
+                <div class="text-gray-400 text-xl font-semibold opacity-75 hover:opacity-100 transition duration-300">U of Manchester</div>
+                <div class="text-gray-400 text-xl font-semibold opacity-75 hover:opacity-100 transition duration-300">U of Sydney</div>
+                <div class="text-gray-400 text-xl font-semibold opacity-75 hover:opacity-100 transition duration-300">U of Toronto</div>
+                <div class="text-gray-400 text-xl font-semibold opacity-75 hover:opacity-100 transition duration-300">NUS Singapore</div>
+                <div class="text-gray-400 text-xl font-semibold opacity-75 hover:opacity-100 transition duration-300">Trinity Dublin</div>
+                <div class="text-gray-400 text-xl font-semibold opacity-75 hover:opacity-100 transition duration-300">U of Arizona</div>
+                <div class="text-gray-400 text-xl font-semibold opacity-75 hover:opacity-100 transition duration-300">KTH Sweden</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Process Section: Study Abroad Made Easy -->
+    <section id="process" class="py-20 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-4xl font-extrabold text-blue-800 mb-16">Study Abroad Made Easy: Your 3-Step Journey</h2>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                
+                <!-- Step 1: Discover & Apply -->
+                <div class="p-8 bg-blue-50 rounded-xl shadow-lg hover:shadow-xl transition duration-300 border-t-4 border-blue-600">
+                    <i data-lucide="search" class="w-10 h-10 text-blue-600 mx-auto mb-4"></i>
+                    <h3 class="text-2xl font-bold text-blue-800 mb-3">Find Your Perfect Academic Match.</h3>
+                    <p class="text-gray-600">We go beyond rankings to match you with programs tailored to your academic profile, budget, and career goals. Our experts manage every application detail, ensuring deadlines are met and essays shine.</p>
+                </div>
+
+                <!-- Step 2: Visa & Finance -->
+                <div class="p-8 bg-amber-50 rounded-xl shadow-lg hover:shadow-xl transition duration-300 border-t-4 border-amber-600">
+                    <i data-lucide="wallet" class="w-10 h-10 text-amber-600 mx-auto mb-4"></i>
+                    <h3 class="text-2xl font-bold text-blue-800 mb-3">Navigate Visas with Confidence.</h3>
+                    <p class="text-gray-600">The visa process can be complex, but it doesn't have to be. We provide personalized visa consultation and actively help you secure the best-fit scholarships and financial aid opportunities.</p>
+                </div>
+
+                <!-- Step 3: Prepare & Thrive -->
+                <div class="p-8 bg-green-50 rounded-xl shadow-lg hover:shadow-xl transition duration-300 border-t-4 border-green-600">
+                    <i data-lucide="plane" class="w-10 h-10 text-green-600 mx-auto mb-4"></i>
+                    <h3 class="text-2xl font-bold text-blue-800 mb-3">Seamless Transition, Zero Stress.</h3>
+                    <p class="text-gray-600">Get more than acceptance; get ready. We organize pre-departure training, assist with accommodation, and provide on-the-ground support to ensure you arrive prepared to thrive, not just survive.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Final Call-to-Action (Conversion Point) -->
+    <section id="contact" class="py-20 bg-blue-700">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center text-white max-w-3xl">
+            <h2 class="text-4xl font-extrabold mb-4">Ready to take the first step toward a global degree?</h2>
+            <p class="text-xl font-light mb-10">
+                Don't let paperwork and confusion hold you back. The next five minutes could change your life. Schedule a free, personalized consultation with one of our expert advisors today to discuss your vision.
+            </p>
+            
+            <!-- Secondary CTA Button -->
+            <a href="#" class="inline-flex items-center justify-center px-10 py-4 text-xl font-bold text-blue-900 bg-amber-500 rounded-full shadow-2xl hover:bg-amber-400 transition duration-300 transform hover:scale-105">
+                Book Your Free Consultation
+                <i data-lucide="calendar-check" class="ml-3 w-5 h-5"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- 5. Achievements and Measures Section (Credibility through Data) -->
+    <section id="achievements" class="py-16 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl font-bold text-gray-800 mb-10">Our Success by the Numbers</h2>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                
+                <!-- Metric 1 -->
+                <div class="p-4">
+                    <p class="text-5xl font-extrabold text-blue-600 mb-1">18,500+</p>
+                    <p class="text-gray-500 font-medium">Students placed globally</p>
+                </div>
+
+                <!-- Metric 2 -->
+                <div class="p-4">
+                    <p class="text-5xl font-extrabold text-blue-600 mb-1">99%</p>
+                    <p class="text-gray-500 font-medium">Visa approval rate</p>
+                </div>
+
+                <!-- Metric 3 -->
+                <div class="p-4">
+                    <p class="text-5xl font-extrabold text-blue-600 mb-1">4.9/5</p>
+                    <p class="text-gray-500 font-medium">Average student satisfaction</p>
+                </div>
+
+                <!-- Metric 4 -->
+                <div class="p-4">
+                    <p class="text-5xl font-extrabold text-blue-600 mb-1">40+</p>
+                    <p class="text-gray-500 font-medium">Countries supported</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-6">
+        <div class="container mx-auto px-4 text-center text-sm">
+            &copy; 2024 ASO: Your Global Education Partner. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Initialize Lucide Icons -->
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

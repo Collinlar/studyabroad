@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Africa Schools Online</title>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --primary: #003366;
+            --secondary: #FFC107;
+            --accent: #20C997;
+            --background-light: #145faa;
+            --background-dark: #101922;
+            --text-light: #343A40;
+            --text-dark: #F8F9FA;
+        }
+        
+        body {
+            font-family: 'Public Sans', sans-serif;
+            background-color: var(--background-light);
+            color: var(--text-light);
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border: 1px solid #e2e8f0;
+            height: 100%;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .team-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .team-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-background-light">
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white shadow-sm py-4">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-primary text-3xl">school</span>
+                <h2 class="text-primary text-lg font-bold">Africa Schools Online</h2>
+            </div>
+           <nav class="hidden md:flex gap-6">
+    <a href="index.html" class="text-gray-600 hover:text-primary transition-colors">Home</a>
+    <a href="universities.html" class="text-gray-600 hover:text-primary transition-colors">Universities</a>
+    <a href="test-prep.html" class="text-gray-600 hover:text-primary transition-colors">Test Prep</a>
+    <a href="programs.html" class="text-gray-600 hover:text-primary transition-colors">Programs</a>
+    <a href="about.html" class="text-gray-600 hover:text-primary transition-colors">About Us</a>
+    <a href="contact.html" class="text-primary font-medium">Contact</a> <!-- Current page gets primary color -->
+</nav>
+            <a href="contact.html" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-blue-800 transition-colors flex items-center gap-2">
+                <span class="material-symbols-outlined">rocket_launch</span>
+                Apply Now
+            </a>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="py-16 bg-gradient-to-r from-primary to-blue-800 text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-black mb-4">About Africa Schools Online</h1>
+            <p class="text-xl max-w-3xl mx-auto">Your trusted partner in discovering world-class education opportunities across the globe.</p>
+        </div>
+    </section>
+
+    <!-- Our Story -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-3xl font-bold text-primary mb-6">Our Story</h2>
+                    <p class="text-gray-600 mb-4">Founded in 20xx, Africa Schools Online emerged from a simple observation: talented African students faced significant barriers accessing world-class education opportunities abroad.</p>
+                    <p class="text-gray-600 mb-4">Our founder, himself international education alumnus, recognized the transformative power of global education and sets out to create a bridge between African students and prestigious universities worldwide.</p>
+                    <p class="text-gray-600">Today, we've helped thousands of students from across Africa find their perfect academic fit, secure scholarships, and embark on life-changing educational journeys.</p>
+                </div>
+                <div class="rounded-2xl overflow-hidden shadow-xl">
+                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
+                         alt="Africa Schools Online team" 
+                         class="w-full h-auto">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Mission & Vision -->
+    <section class="py-16 bg-background-light">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="feature-card">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-primary text-2xl">target</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-primary">Our Mission</h3>
+                    </div>
+                    <p class="text-gray-600">To democratize access to global education by providing personalized guidance, simplifying application processes, and creating pathways for African students to thrive at world-class institutions.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-accent text-2xl">visibility</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-primary">Our Vision</h3>
+                    </div>
+                    <p class="text-gray-600">A future where every African student with potential has the opportunity to access world-class education and return home equipped to drive positive change in their communities.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Values -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center text-primary mb-12">Our Values</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="feature-card text-center">
+                    <div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
+                        <span class="material-symbols-outlined text-primary text-3xl">diversity_3</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary mb-2">Student-Centered</h3>
+                    <p class="text-gray-600">Every decision we make prioritizes student success and well-being.</p>
+                </div>
+                
+                <div class="feature-card text-center">
+                    <div class="w-16 h-16 rounded-full bg-accent/10 flex items-center justify-center mx-auto mb-4">
+                        <span class="material-symbols-outlined text-accent text-3xl">integrity</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary mb-2">Integrity</h3>
+                    <p class="text-gray-600">We maintain transparency and honesty in all our interactions.</p>
+                </div>
+                
+                <div class="feature-card text-center">
+                    <div class="w-16 h-16 rounded-full bg-secondary/10 flex items-center justify-center mx-auto mb-4">
+                        <span class="material-symbols-outlined text-primary text-3xl">innovation</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary mb-2">Innovation</h3>
+                    <p class="text-gray-600">We continuously improve our services to better serve students.</p>
+                </div>
+                
+                <div class="feature-card text-center">
+                    <div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
+                        <span class="material-symbols-outlined text-primary text-3xl">partnership</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary mb-2">Partnership</h3>
+                    <p class="text-gray-600">We build lasting relationships with students, families, and institutions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="py-16 bg-background-light">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center text-primary mb-12">Meet Our Leadership Team</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="team-card text-center p-6">
+                    <div class="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
+                        <span class="material-symbols-outlined text-primary text-4xl">person</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary mb-1">Abel xxxx</h3>
+                    <p class="text-primary font-medium mb-3">Founder & CEO</p>
+                    <p class="text-gray-600">Former international student with a PhD in xxxxx from University of xxxxxxx.</p>
+                </div>
+                
+                <div class="team-card text-center p-6">
+                    <div class="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
+                        <span class="material-symbols-outlined text-primary text-4xl">person</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary mb-1">Kofi XXXXX</h3>
+                    <p class="text-primary font-medium mb-3">Director of Admissions</p>
+                    <p class="text-gray-600">8+ years experience in international student recruitment and admissions.</p>
+                </div>
+                
+                <div class="team-card text-center p-6">
+                    <div class="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
+                        <span class="material-symbols-outlined text-primary text-4xl">person</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary mb-1">Ben XXXXXX</h3>
+                    <p class="text-primary font-medium mb-3">Head of University Partnerships</p>
+                    <p class="text-gray-600">Former international officer with extensive global university network.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-16 bg-primary text-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div>
+                    <div class="text-4xl font-black mb-2">500+</div>
+                    <div class="text-blue-200">Students Helped</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-black mb-2">50+</div>
+                    <div class="text-blue-200">Partner Universities</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-black mb-2">15+</div>
+                    <div class="text-blue-200">Countries</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-black mb-2">98%</div>
+                    <div class="text-blue-200">Success Rate</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold text-primary mb-4">Ready to Start Your Journey?</h2>
+            <p class="text-gray-600 mb-8 max-w-2xl mx-auto">Join thousands of students who have transformed their lives through international education with our guidance.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="contact.html" class="bg-primary text-white px-6 py-3 rounded-lg font-bold hover:bg-blue-800 transition-colors">
+                    Get Free Consultation
+                </a>
+                <a href="programs.html" class="border border-primary text-primary px-6 py-3 rounded-lg font-bold hover:bg-blue-50 transition-colors">
+                    Explore Programs
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <span class="material-symbols-outlined text-secondary">school</span>
+                        <h3 class="font-bold text-lg">Africa Schools Online</h3>
+                    </div>
+                    <p class="text-gray-400">Your gateway to world-class education opportunities across the globe.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="index.html" class="hover:text-white transition-colors">Home</a></li>
+                        <li><a href="universities.html" class="hover:text-white transition-colors">Universities</a></li>
+                        <li><a href="programs.html" class="hover:text-white transition-colors">Programs</a></li>
+                        <li><a href="about.html" class="hover:text-white transition-colors">About Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Contact Info</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-sm">mail</span>
+                            info@africaschoolsonline.com
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-sm">call</span>
+                            +233 123 456 789
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-sm">location_on</span>
+                            123 Education Ave, Accra
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Follow Us</h4>
+                    <div class="flex gap-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">Facebook</a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">Twitter</a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">Instagram</a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">LinkedIn</a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 Africa Schools Online. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

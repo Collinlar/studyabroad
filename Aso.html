@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Africa Schools Online - Your Gateway to World-Class Education</title>
+    <meta name="description" content="Discover life-changing educational opportunities in top global universities. We guide students through every step of studying at top universities globally.">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#003366",
+                        "secondary": "#FFC107",
+                        "accent": "#20C997",
+                        "background-light": "#F8F9FA",
+                        "background-dark": "#101922",
+                        "text-light": "#343A40",
+                        "text-dark": "#F8F9FA"
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-in-out',
+                        'slide-up': 'slideUp 0.5s ease-out',
+                        'slide-in-right': 'slideInRight 0.5s ease-out',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        slideInRight: {
+                            '0%': { transform: 'translateX(20px)', opacity: '0' },
+                            '100%': { transform: 'translateX(0)', opacity: '1' },
+                        }
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(0, 51, 102, 0.85) 0%, rgba(32, 201, 151, 0.75) 100%);
+        }
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .btn-hover {
+            transition: all 0.3s ease;
+        }
+        .btn-hover:hover {
+            transform: scale(1.05);
+        }
+        
+        /* Slider Styles */
+        .slider-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            height: 350px;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .slider {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            height: 100%;
+        }
+        
+        .slide {
+            min-width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .slider-nav {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .slider-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .slider-dot.active {
+            background-color: white;
+        }
+        
+        .slider-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            backdrop-filter: blur(5px);
+        }
+        
+        .slider-arrow:hover {
+            background-color: rgba(255, 255, 255, 0.4);
+        }
+        
+        .slider-arrow.prev {
+            left: 15px;
+        }
+        
+        .slider-arrow.next {
+            right: 15px;
+        }
+        
+        /* University Carousel Styles */
+        .university-carousel {
+            position: relative;
+            overflow: hidden;
+            padding: 20px 0;
+        }
+        
+        .carousel-track {
+            display: flex;
+            transition: transform 0.5s ease;
+            gap: 24px;
+        }
+        
+        .carousel-item {
+            flex: 0 0 300px;
+            border-radius: 12px;
+            overflow: hidden;
+            background: white;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .carousel-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .carousel-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: white;
+            border: none;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+        
+        .carousel-arrow:hover {
+            background: #f0f0f0;
+            transform: translateY(-50%) scale(1.1);
+        }
+        
+        .carousel-arrow.prev {
+            left: 10px;
+        }
+        
+        .carousel-arrow.next {
+            right: 10px;
+        }
+        
+        .carousel-arrow:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .carousel-arrow:disabled:hover {
+            transform: translateY(-50%);
+            background: white;
+        }
+        
+        .university-logo {
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: #f8f9fa;
+        }
+        
+        .university-logo img {
+            max-height: 80px;
+            max-width: 200px;
+            object-fit: contain;
+        }
+        
+        .prestige-badge {
+            background: linear-gradient(135deg, #8B4513 0%, #D4AF37 100%);
+            color: white;
+        }
+        
+        .value-badge {
+            background: linear-gradient(135deg, #006400 0%, #32CD32 100%);
+            color: white;
+        }
+        
+        .accessible-badge {
+            background: linear-gradient(135deg, #003366 0%, #20C997 100%);
+            color: white;
+        }
+        
+        /* Stats Section */
+        .stats-section {
+            background: linear-gradient(135deg, #003366 0%, #00509E 100%);
+        }
+        
+        .stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 30px 20px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        /* Mobile Menu */
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        
+        .mobile-menu.open {
+            max-height: 300px;
+        }
+        
+        /* Skip to main content for accessibility */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 6px;
+            background: #000;
+            color: white;
+            padding: 8px;
+            z-index: 100;
+            text-decoration: none;
+        }
+        
+        .skip-link:focus {
+            top: 0;
+        }
+
+        /* New Styles for Enhanced Sections */
+        .service-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border: 1px solid #e2e8f0;
+            text-align: center;
+            height: 100%;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .program-category {
+            background: linear-gradient(135deg, #003366 0%, #00509E 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .program-category::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transform: translate(30%, -30%);
+        }
+        
+        .program-category:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .testimonial-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .floating-cta {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--secondary);
+            color: var(--primary);
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            z-index: 100;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .floating-cta:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-text-light dark:text-text-dark">
+    <!-- Skip to main content link for accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <!-- Floating CTA -->
+    <a href="#contact" class="floating-cta">
+        <span class="material-symbols-outlined">chat</span>
+        Get Free Consultation
+    </a>
+    
+    <div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+        <div class="layout-container flex h-full grow flex-col">
+            <!-- Header -->
+            <header class="sticky top-0 z-50 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-sm whitespace-nowrap border-b border-solid border-b-[#f0f2f4] dark:border-b-text-light/10 px-4 sm:px-10 py-3">
+                <div class="flex items-center justify-between max-w-7xl mx-auto">
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-primary text-3xl" aria-hidden="true">school</span>
+                        <h2 class="text-primary text-lg font-bold leading-tight tracking-[-0.015em]">Africa Schools Online</h2>
+                    </div>
+                    <div class="hidden md:flex flex-1 justify-end gap-8">
+                        <div class="flex items-center gap-6 lg:gap-9">
+                            <a class="text-text-light dark:text-text-dark text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Home</a>
+                            <a class="text-text-light dark:text-text-dark text-sm font-medium leading-normal hover:text-primary transition-colors" href="#programs">Programs</a>
+                            <a class="text-text-light dark:text-text-dark text-sm font-medium leading-normal hover:text-primary transition-colors" href="#universities">Universities</a>
+                            <a class="text-text-light dark:text-text-dark text-sm font-medium leading-normal hover:text-primary transition-colors" href="#test-prep">Test Prep</a>
+                            <a class="text-text-light dark:text-text-dark text-sm font-medium leading-normal hover:text-primary transition-colors" href="#contact">Contact</a>
+                        </div>
+                        <button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-blue-800 transition-colors btn-hover ml-4">
+                            <span class="truncate">Apply Now</span>
+                        </button>
+                    </div>
+                    <!-- Mobile menu button -->
+                    <button id="mobile-menu-button" class="md:hidden flex items-center justify-center p-2 rounded-md text-text-light dark:text-text-dark" aria-label="Toggle mobile menu" aria-expanded="false">
+                        <span class="material-symbols-outlined">menu</span>
+                    </button>
+                </div>
+                
+                <!-- Mobile Menu -->
+                <div id="mobile-menu" class="mobile-menu md:hidden bg-background-light dark:bg-background-dark border-t border-gray-200 dark:border-text-light/10">
+                    <div class="py-2 px-4 space-y-3">
+                        <a class="block text-text-light dark:text-text-dark text-base font-medium leading-normal hover:text-primary transition-colors py-2" href="#">Home</a>
+                        <a class="block text-text-light dark:text-text-dark text-base font-medium leading-normal hover:text-primary transition-colors py-2" href="#programs">Programs</a>
+                        <a class="block text-text-light dark:text-text-dark text-base font-medium leading-normal hover:text-primary transition-colors py-2" href="#universities">Universities</a>
+                        <a class="block text-text-light dark:text-text-dark text-base font-medium leading-normal hover:text-primary transition-colors py-2" href="#test-prep">Test Prep</a>
+                        <a class="block text-text-light dark:text-text-dark text-base font-medium leading-normal hover:text-primary transition-colors py-2" href="#contact">Contact</a>
+                        <button class="w-full flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-blue-800 transition-colors btn-hover mt-2">
+                            <span class="truncate">Apply Now</span>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Hero Section -->
+            <main id="main-content">
+                <div class="relative flex h-auto min-h-[calc(100vh-68px)] w-full flex-col bg-white dark:bg-background-dark group/design-root overflow-x-hidden">
+                    <div class="layout-container flex h-full grow flex-col">
+                        <div class="flex flex-1 justify-center">
+                            <div class="layout-content-container flex flex-col w-full">
+                                <div class="@container">
+                                    <div class="p-4">
+                                        <div class="flex min-h-[600px] flex-col gap-6 bg-cover bg-center bg-no-repeat rounded-xl items-start justify-center px-4 pb-10 @[480px]:px-10 relative overflow-hidden" data-alt="Vibrant image of diverse students collaborating on a university campus" style='background-image: url("https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80");'>
+                                            <div class="absolute inset-0 hero-gradient"></div>
+                                            <div class="max-w-7xl w-full flex flex-col lg:flex-row gap-8 items-center justify-between relative z-10 animate-fade-in">
+                                                <div class="max-w-2xl flex flex-col gap-6">
+                                                    <div class="flex flex-col gap-4 text-left">
+                                                        <h1 class="text-white text-4xl font-black leading-tight tracking-[-0.033em] @[480px]:text-6xl @[480px]:font-black @[480px]:leading-tight @[480px]:tracking-[-0.033em] animate-slide-up">
+                                                            Your Gateway to World-Class Education
+                                                        </h1>
+                                                        <h2 class="text-white text-lg font-normal leading-normal @[480px]:text-xl @[480px]:font-normal @[480px]:leading-normal animate-slide-up" style="animation-delay: 0.1s;">
+                                                            Join thousands of African students who've discovered life-changing educational opportunities across top global universities.
+                                                        </h2>
+                                                    </div>
+                                                    <div class="flex flex-col sm:flex-row gap-4 animate-slide-up" style="animation-delay: 0.2s;">
+                                                        <a href="#programs" class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 bg-secondary text-primary text-base font-bold leading-normal tracking-[0.015em] hover:bg-yellow-500 transition-colors btn-hover">
+                                                            <span class="truncate">Explore Programs</span>
+                                                        </a>
+                                                        <a href="#contact" class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 bg-transparent text-white border-2 border-white text-base font-bold leading-normal tracking-[0.015em] hover:bg-white/10 transition-colors btn-hover">
+                                                            <span class="truncate">Book Consultation</span>
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                                
+                                                <!-- Student Images Slider -->
+                                                <div class="slider-container animate-slide-in-right" style="animation-delay: 0.3s;">
+                                                    <div class="slider">
+                                                        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1523580494863-6f3031224c94?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');" aria-label="Group of international students studying together"></div>
+                                                        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');" aria-label="Students collaborating in a modern library"></div>
+                                                        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1543269865-cbf427effbad?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');" aria-label="Graduation ceremony with students celebrating"></div>
+                                                        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1546410531-bb4caa6b424d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2071&q=80');" aria-label="Student presenting in a classroom"></div>
+                                                    </div>
+                                                    <button class="slider-arrow prev" aria-label="Previous slide">
+                                                        <span class="material-symbols-outlined">chevron_left</span>
+                                                    </button>
+                                                    <button class="slider-arrow next" aria-label="Next slide">
+                                                        <span class="material-symbols-outlined">chevron_right</span>
+                                                    </button>
+                                                    <div class="slider-nav">
+                                                        <div class="slider-dot active" aria-label="Slide 1"></div>
+                                                        <div class="slider-dot" aria-label="Slide 2"></div>
+                                                        <div class="slider-dot" aria-label="Slide 3"></div>
+                                                        <div class="slider-dot" aria-label="Slide 4"></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Trust Indicators Section -->
+            <section class="py-12 sm:py-16 bg-background-light/50 dark:bg-background-dark/50">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-8">
+                        <p class="text-text-light/70 dark:text-text-dark/70 text-sm font-medium uppercase tracking-wider">Trusted by Students Across Africa</p>
+                    </div>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 items-center justify-items-center">
+                        <div class="text-center">
+                            <p class="text-3xl font-bold text-primary">5,000+</p>
+                            <p class="text-text-light/70 dark:text-text-dark/70 text-sm mt-1">Students Placed</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-3xl font-bold text-primary">50+</p>
+                            <p class="text-text-light/70 dark:text-text-dark/70 text-sm mt-1">Partner Universities</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-3xl font-bold text-primary">15+</p>
+                            <p class="text-text-light/70 dark:text-text-dark/70 text-sm mt-1">Countries</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-3xl font-bold text-primary">98%</p>
+                            <p class="text-text-light/70 dark:text-text-dark/70 text-sm mt-1">Success Rate</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Services Section -->
+            <section class="py-16 sm:py-24 bg-white dark:bg-background-dark">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-12">
+                        <h2 class="text-primary text-4xl font-black tracking-tight">Our Comprehensive Services</h2>
+                        <p class="text-text-light dark:text-text-dark text-lg max-w-2xl mx-auto mt-4">From finding the right program to ensuring your success abroad, we guide you through every step of your educational journey.</p>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="service-card">
+                            <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mb-4 mx-auto">
+                                <span class="material-symbols-outlined text-white text-2xl">school</span>
+                            </div>
+                            <h3 class="text-xl font-bold mb-3">University Placement</h3>
+                            <p class="text-gray-600">Find your perfect match from 50+ prestigious universities worldwide with personalized guidance.</p>
+                        </div>
+                        
+                        <div class="service-card">
+                            <div class="w-16 h-16 bg-accent rounded-full flex items-center justify-center mb-4 mx-auto">
+                                <span class="material-symbols-outlined text-white text-2xl">assignment</span>
+                            </div>
+                            <h3 class="text-xl font-bold mb-3">Test Preparation</h3>
+                            <p class="text-gray-600">Master IELTS, TOEFL, SAT, and GRE with our expert-led courses and proven strategies.</p>
+                        </div>
+                        
+                        <div class="service-card">
+                            <div class="w-16 h-16 bg-secondary rounded-full flex items-center justify-center mb-4 mx-auto">
+                                <span class="material-symbols-outlined text-primary text-2xl">description</span>
+                            </div>
+                            <h3 class="text-xl font-bold mb-3">Application Support</h3>
+                            <p class="text-gray-600">Complete application assistance including essays, documentation, and visa guidance.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Popular Programs Section -->
+            <section id="programs" class="py-16 sm:py-24 bg-background-light dark:bg-background-dark">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-12">
+                        <h2 class="text-primary text-4xl font-black tracking-tight">Popular Study Programs</h2>
+                        <p class="text-text-light dark:text-text-dark text-lg max-w-2xl mx-auto mt-4">Discover high-demand programs that lead to successful global careers.</p>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="program-category">
+                            <div class="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center mb-4">
+                                <span class="material-symbols-outlined text-white">computer</span>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2">Computer Science</h3>
+                            <p class="text-blue-100">52 programs available</p>
+                            <p class="text-white/80 mt-2 text-sm">AI, Data Science, Cybersecurity</p>
+                        </div>
+                        
+                        <div class="program-category">
+                            <div class="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center mb-4">
+                                <span class="material-symbols-outlined text-white">business_center</span>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2">Business & MBA</h3>
+                            <p class="text-blue-100">45 programs available</p>
+                            <p class="text-white/80 mt-2 text-sm">Management, Finance, Marketing</p>
+                        </div>
+                        
+                        <div class="program-category">
+                            <div class="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center mb-4">
+                                <span class="material-symbols-outlined text-white">engineering</span>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2">Engineering</h3>
+                            <p class="text-blue-100">38 programs available</p>
+                            <p class="text-white/80 mt-2 text-sm">Mechanical, Electrical, Civil</p>
+                        </div>
+                        
+                        <div class="program-category">
+                            <div class="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center mb-4">
+                                <span class="material-symbols-outlined text-white">medical_services</span>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2">Health Sciences</h3>
+                            <p class="text-blue-100">28 programs available</p>
+                            <p class="text-white/80 mt-2 text-sm">Medicine, Public Health, Nursing</p>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-8">
+                        <a href="programs.html" class="inline-flex items-center gap-2 text-primary font-bold hover:text-blue-800 transition-colors">
+                            View All Programs
+                            <span class="material-symbols-outlined">arrow_forward</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Partner Universities Section -->
+            <section id="universities" class="py-16 sm:py-24 bg-white dark:bg-background-dark">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-12">
+                        <h2 class="text-primary text-4xl font-black tracking-tight">Our Partner Universities</h2>
+                        <p class="text-text-light dark:text-text-dark text-lg max-w-2xl mx-auto mt-4">We partner with prestigious institutions worldwide to provide diverse educational pathways for every student's needs and aspirations.</p>
+                    </div>
+                    
+                    <!-- Prestige Universities Carousel -->
+                    <div class="mb-16">
+                        <div class="flex items-center justify-between mb-6">
+                            <div>
+                                <h3 class="text-2xl font-bold text-text-light dark:text-text-dark">Top Ranked Universities</h3>
+                                <p class="text-gray-500 dark:text-gray-400 mt-2">Ideal for students aiming at global recognition and research careers</p>
+                            </div>
+                            <div class="flex gap-2">
+                                <button class="carousel-arrow prestige-arrow prev" data-category="prestige" aria-label="Previous prestige universities">
+                                    <span class="material-symbols-outlined">chevron_left</span>
+                                </button>
+                                <button class="carousel-arrow prestige-arrow next" data-category="prestige" aria-label="Next prestige universities">
+                                    <span class="material-symbols-outlined">chevron_right</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="university-carousel">
+                            <div class="carousel-track prestige-track" id="prestige-track">
+                                <!-- University of Glasgow -->
+                                <div class="carousel-item">
+                                    <div class="university-logo">
+                                        <img src="https://www.gla.ac.uk/media/Media_434154_smxx.jpg" alt="University of Glasgow Logo">
+                                    </div>
+                                    <div class="p-6">
+                                        <div class="flex justify-between items-start mb-4">
+                                            <div>
+                                                <span class="inline-block prestige-badge text-xs font-medium px-2.5 py-0.5 rounded">Prestige</span>
+                                            </div>
+                                            <div class="text-right">
+                                                <p class="text-sm text-gray-500">Ranking</p>
+                                                <p class="font-medium">Top 100 Global</p>
+                                            </div>
+                                        </div>
+                                        <h4 class="text-xl font-bold text-text-light dark:text-text-dark mb-2">University of Glasgow</h4>
+                                        <p class="text-gray-500 dark:text-gray-400 mb-4">One of the world's top 100 universities with a rich history of research excellence and global impact.</p>
+                                        <div class="flex justify-between items-center">
+                                            <span class="text-primary font-bold">From $25,000/year</span>
+                                            <button class="text-primary hover:text-blue-800 font-medium text-sm flex items-center gap-1">
+                                                Learn More
+                                                <span class="material-symbols-outlined text-base">arrow_forward</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Monash University -->
+                                <div class="carousel-item">
+                                    <div class="university-logo">
+                                        <img src="https://logowik.com/content/uploads/images/438_monash_university_logo.jpg" alt="Monash University Logo">
+                                    </div>
+                                    <div class="p-6">
+                                        <div class="flex justify-between items-start mb-4">
+                                            <div>
+                                                <span class="inline-block prestige-badge text-xs font-medium px-2.5 py-0.5 rounded">Prestige</span>
+                                            </div>
+                                            <div class="text-right">
+                                                <p class="text-sm text-gray-500">Ranking</p>
+                                                <p class="font-medium">Top 60 Global</p>
+                                            </div>
+                                        </div>
+                                        <h4 class="text-xl font-bold text-text-light dark:text-text-dark mb-2">Monash University</h4>
+                                        <p class="text-gray-500 dark:text-gray-400 mb-4">Australia's largest university with a strong international reputation for research and teaching excellence.</p>
+                                        <div class="flex justify-between items-center">
+                                            <span class="text-primary font-bold">From $30,000/year</span>
+                                            <button class="text-primary hover:text-blue-800 font-medium text-sm flex items-center gap-1">
+                                                Learn More
+                                                <span class="material-symbols-outlined text-base">arrow_forward</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- University of Calgary -->
+                                <div class="carousel-item">
+                                    <div class="university-logo">
+                                        <img src="https://logowik.com/content/uploads/images/university-of-calgary4170.jpg" alt="University of Calgary Logo">
+                                    </div>
+                                    <div class="p-6">
+                                        <div class="flex justify-between items-start mb-4">
+                                            <div>
+                                                <span class="inline-block prestige-badge text-xs font-medium px-2.5 py-0.5 rounded">Prestige</span>
+                                            </div>
+                                            <div class="text-right">
+                                                <p class="text-sm text-gray-500">Ranking</p>
+                                                <p class="font-medium">Top 250 Global</p>
+                                            </div>
+                                        </div>
+                                        <h4 class="text-xl font-bold text-text-light dark:text-text-dark mb-2">University of Calgary</h4>
+                                        <p class="text-gray-500 dark:text-gray-400 mb-4">A leading Canadian research university known for innovation and strong industry connections.</p>
+                                        <div class="flex justify-between items-center">
+                                            <span class="text-primary font-bold">From $22,000/year</span>
+                                            <button class="text-primary hover:text-blue-800 font-medium text-sm flex items-center gap-1">
+                                                Learn More
+                                                <span class="material-symbols-outlined text-base">arrow_forward</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Additional Prestige University -->
+                                <div class="carousel-item">
+                                    <div class="university-logo">
+                                        <img src="https://logowik.com/content/uploads/images/university-of-edinburgh7030.jpg" alt="University of Edinburgh Logo">
+                                    </div>
+                                    <div class="p-6">
+                                        <div class="flex justify-between items-start mb-4">
+                                            <div>
+                                                <span class="inline-block prestige-badge text-xs font-medium px-2.5 py-0.5 rounded">Prestige</span>
+                                            </div>
+                                            <div class="text-right">
+                                                <p class="text-sm text-gray-500">Ranking</p>
+                                                <p class="font-medium">Top 30 Global</p>
+                                            </div>
+                                        </div>
+                                        <h4 class="text-xl font-bold text-text-light dark:text-text-dark mb-2">University of Edinburgh</h4>
+                                        <p class="text-gray-500 dark:text-gray-400 mb-4">World-renowned Scottish university with centuries of academic excellence and global alumni network.</p>
+                                        <div class="flex justify-between items-center">
+                                            <span class="text-primary font-bold">From $28,000/year</span>
+                                            <button class="text-primary hover:text-blue-800 font-medium text-sm flex items-center gap-1">
+                                                Learn More
+                                                <span class="material-symbols-outlined text-base">arrow_forward</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-8">
+                        <a href="universities.html" class="inline-flex items-center gap-2 text-primary font-bold hover:text-blue-800 transition-colors">
+                            View All Partner Universities
+                            <span class="material-symbols-outlined">arrow_forward</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Test Prep Section -->
+            <section id="test-prep" class="py-16 sm:py-24 bg-background-light dark:bg-background-dark">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col lg:flex-row gap-12 items-center">
+                        <div class="lg:w-1/2">
+                            <h2 class="text-primary text-4xl font-black tracking-tight mb-6">Ace Your Standardized Tests</h2>
+                            <p class="text-text-light dark:text-text-dark text-lg mb-6">Our comprehensive test preparation programs have helped thousands of students achieve their target scores and gain admission to top universities.</p>
+                            
+                            <div class="grid grid-cols-2 gap-4 mb-8">
+                                <div class="flex items-center gap-3">
+                                    <span class="material-symbols-outlined text-accent">check_circle</span>
+                                    <span class="font-medium">IELTS Preparation</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <span class="material-symbols-outlined text-accent">check_circle</span>
+                                    <span class="font-medium">TOEFL Courses</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <span class="material-symbols-outlined text-accent">check_circle</span>
+                                    <span class="font-medium">SAT Training</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <span class="material-symbols-outlined text-accent">check_circle</span>
+                                    <span class="font-medium">GRE Preparation</span>
+                                </div>
+                            </div>
+                            
+                            <a href="test-prep.html" class="inline-flex items-center gap-2 bg-primary text-white px-6 py-3 rounded-lg hover:bg-blue-800 transition-colors font-bold">
+                                Explore Test Prep
+                                <span class="material-symbols-outlined">arrow_forward</span>
+                            </a>
+                        </div>
+                        
+                        <div class="lg:w-1/2">
+                            <div class="bg-white dark:bg-background-dark/50 rounded-2xl p-8 shadow-lg">
+                                <h3 class="text-xl font-bold mb-4 text-center">Average Score Improvements</h3>
+                                <div class="space-y-4">
+                                    <div>
+                                        <div class="flex justify-between mb-1">
+                                            <span class="font-medium">IELTS</span>
+                                            <span class="font-bold text-primary">+1.5 Band</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-2">
+                                            <div class="bg-accent h-2 rounded-full" style="width: 85%"></div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between mb-1">
+                                            <span class="font-medium">TOEFL</span>
+                                            <span class="font-bold text-primary">+18 Points</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-2">
+                                            <div class="bg-accent h-2 rounded-full" style="width: 80%"></div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between mb-1">
+                                            <span class="font-medium">SAT</span>
+                                            <span class="font-bold text-primary">+180 Points</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-2">
+                                            <div class="bg-accent h-2 rounded-full" style="width: 75%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Student Testimonials -->
+            <section class="py-16 sm:py-24 bg-white dark:bg-background-dark">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-12">
+                        <h2 class="text-primary text-4xl font-black tracking-tight">Success Stories</h2>
+                        <p class="text-text-light dark:text-text-dark text-lg max-w-2xl mx-auto mt-4">Hear from African students who transformed their lives through international education.</p>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="testimonial-card">
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-primary">person</span>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold">Kwame Asante</h3>
+                                    <p class="text-sm text-gray-500">Ghana → University of Glasgow</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 italic">"Africa Schools Online made my dream of studying in Scotland a reality. The personalized guidance and support throughout the application process was incredible."</p>
+                        </div>
+                        
+                        <div class="testimonial-card">
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-primary">person</span>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold">Amina Diallo</h3>
+                                    <p class="text-sm text-gray-500">Nigeria → Monash University</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 italic">"The test prep program boosted my IELTS score by 1.5 bands! Now I'm pursuing my master's in Australia with a scholarship."</p>
+                        </div>
+                        
+                        <div class="testimonial-card">
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-primary">person</span>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold">David Okafor</h3>
+                                    <p class="text-sm text-gray-500">Kenya → University of Calgary</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 italic">"From application to visa approval, the team was with me every step of the way. I couldn't have done it without their expertise."</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CTA Section -->
+            <section id="contact" class="py-20 bg-primary text-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <h2 class="text-3xl font-bold tracking-tight sm:text-4xl mb-4">Ready to Start Your Journey?</h2>
+                    <p class="text-xl text-blue-100 max-w-2xl mx-auto mb-8">Take the first step toward an education that will transform your future. Our advisors are here to help you succeed.</p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 bg-secondary text-primary text-base font-bold leading-normal tracking-[0.015em] hover:bg-yellow-500 transition-colors btn-hover">
+                            <span class="truncate">Book Free Consultation</span>
+                        </button>
+                        <button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 bg-transparent text-white border-2 border-white text-base font-bold leading-normal tracking-[0.015em] hover:bg-white/10 transition-colors btn-hover">
+                            <span class="truncate">Call Us: +1 (234) 567-8900</span>
+                        </button>
+                    </div>
+                    <p class="mt-6 text-blue-200 text-sm">Speak with our education advisors - no commitment required</p>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer class="bg-background-light dark:bg-background-dark border-t border-gray-200 dark:border-text-light/10">
+                <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
+                        <div class="lg:col-span-2">
+                            <div class="flex items-center gap-2 mb-4">
+                                <span class="material-symbols-outlined text-primary text-2xl">school</span>
+                                <h2 class="text-primary text-md font-bold leading-tight">Africa Schools Online</h2>
+                            </div>
+                            <p class="text-gray-500 dark:text-gray-400 text-sm mb-4 max-w-md">Your trusted partner in discovering world-class education opportunities across the globe. We've helped thousands of students find their perfect academic fit.</p>
+                            <div class="flex space-x-4">
+                                <a class="text-gray-400 hover:text-primary transition-colors" href="#" aria-label="Facebook">
+                                    <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                                    </svg>
+                                </a>
+                                <a class="text-gray-400 hover:text-primary transition-colors" href="#" aria-label="Twitter">
+                                    <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+                                    </svg>
+                                </a>
+                                <a class="text-gray-400 hover:text-primary transition-colors" href="#" aria-label="LinkedIn">
+                                    <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                                    </svg>
+                                </a>
+                                <a class="text-gray-400 hover:text-primary transition-colors" href="#" aria-label="Instagram">
+                                    <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 6.62 5.367 11.987 11.988 11.987 6.62 0 11.987-5.367 11.987-11.987C24.014 5.367 18.637.001 12.017.001zM8.449 16.988c-1.297 0-2.448-.49-3.323-1.297C4.202 14.815 3.712 13.664 3.712 12.367s.49-2.448 1.414-3.323c.875-.807 2.026-1.297 3.323-1.297s2.448.49 3.323 1.414c.875.875 1.414 2.026 1.414 3.323s-.49 2.448-1.414 3.323c-.875.807-2.026 1.297-3.323 1.297z"/>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-semibold text-text-light dark:text-text-dark tracking-wider uppercase mb-4">Quick Links</h3>
+                            <ul class="space-y-3">
+                                <li><a class="text-base text-gray-500 dark:text-gray-400 hover:text-primary transition-colors" href="#">Home</a></li>
+                                <li><a class="text-base text-gray-500 dark:text-gray-400 hover:text-primary transition-colors" href="#programs">Programs</a></li>
+                                <li><a class="text-base text-gray-500 dark:text-gray-400 hover:text-primary transition-colors" href="#universities">Universities</a></li>
+                                <li><a class="text-base text-gray-500 dark:text-gray-400 hover:text-primary transition-colors" href="#test-prep">Test Prep</a></li>
+                                <li><a class="text-base text-gray-500 dark:text-gray-400 hover:text-primary transition-colors" href="#contact">Contact</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-semibold text-text-light dark:text-text-dark tracking-wider uppercase mb-4">Resources</h3>
+                            <ul class="space-y-3">
+                                <li><a class="text-base text-gray-500 dark:text-gray-400 hover:text-primary transition-colors" href="#">Blog</a></li>
+                                <li><a class="text-base text-gray-500 dark:text-gray-400 hover:text-primary transition-colors" href="#">Country Guides</a></li>
+                                <li><a class="text-base text-gray-500 dark:text-gray-400 hover:text-primary transition-colors" href="#">Scholarships</a></li>
+                                <li><a class="text-base text-gray-500 dark:text-gray-400 hover:text-primary transition-colors" href="#">FAQs</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-semibold text-text-light dark:text-text-dark tracking-wider uppercase mb-4">Contact</h3>
+                            <ul class="space-y-3">
+                                <li class="text-base text-gray-500 dark:text-gray-400">info@africaschoolsonline.com</li>
+                                <li class="text-base text-gray-500 dark:text-gray-400">+1 (234) 567-8900</li>
+                                <li class="text-base text-gray-500 dark:text-gray-400">123 Education Ave</li>
+                                <li class="text-base text-gray-500 dark:text-gray-400">City, Country</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="mt-8 border-t border-gray-200 dark:border-text-light/10 pt-8 text-center">
+                        <p class="text-base text-gray-400">© 2025 Africa Schools Online. All rights reserved.</p>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        // Image Slider Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const slider = document.querySelector('.slider');
+            const slides = document.querySelectorAll('.slide');
+            const dots = document.querySelectorAll('.slider-dot');
+            const prevBtn = document.querySelector('.slider-arrow.prev');
+            const nextBtn = document.querySelector('.slider-arrow.next');
+            let currentSlide = 0;
+            const slideCount = slides.length;
+            
+            // Function to update slider position
+            function updateSlider() {
+                slider.style.transform = `translateX(-${currentSlide * 100}%)`;
+                
+                // Update active dot
+                dots.forEach((dot, index) => {
+                    dot.classList.toggle('active', index === currentSlide);
+                });
+            }
+            
+            // Next slide function
+            function nextSlide() {
+                currentSlide = (currentSlide + 1) % slideCount;
+                updateSlider();
+            }
+            
+            // Previous slide function
+            function prevSlide() {
+                currentSlide = (currentSlide - 1 + slideCount) % slideCount;
+                updateSlider();
+            }
+            
+            // Event listeners for buttons
+            nextBtn.addEventListener('click', nextSlide);
+            prevBtn.addEventListener('click', prevSlide);
+            
+            // Event listeners for dots
+            dots.forEach((dot, index) => {
+                dot.addEventListener('click', () => {
+                    currentSlide = index;
+                    updateSlider();
+                });
+            });
+            
+            // Auto slide every 5 seconds
+            setInterval(nextSlide, 5000);
+            
+            // Mobile menu functionality
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            mobileMenuButton.addEventListener('click', function() {
+                const isExpanded = mobileMenuButton.getAttribute('aria-expanded') === 'true';
+                mobileMenuButton.setAttribute('aria-expanded', !isExpanded);
+                mobileMenu.classList.toggle('open');
+            });
+            
+            // University Carousel Functionality
+            const carousels = [
+                { category: 'prestige', track: document.getElementById('prestige-track'), position: 0 }
+            ];
+            
+            // Initialize carousels
+            carousels.forEach(carousel => {
+                const items = carousel.track.querySelectorAll('.carousel-item');
+                const itemWidth = items[0].offsetWidth + 24; // width + gap
+                const visibleItems = Math.floor(carousel.track.parentElement.offsetWidth / itemWidth);
+                const maxPosition = items.length - visibleItems;
+                
+                // Set up arrow buttons
+                const prevArrow = document.querySelector(`.${carousel.category}-arrow.prev`);
+                const nextArrow = document.querySelector(`.${carousel.category}-arrow.next`);
+                
+                // Update carousel position
+                function updateCarousel() {
+                    carousel.track.style.transform = `translateX(-${carousel.position * itemWidth}px)`;
+                    
+                    // Update arrow states
+                    prevArrow.disabled = carousel.position === 0;
+                    nextArrow.disabled = carousel.position >= maxPosition;
+                }
+                
+                // Next button
+                nextArrow.addEventListener('click', () => {
+                    if (carousel.position < maxPosition) {
+                        carousel.position++;
+                        updateCarousel();
+                    }
+                });
+                
+                // Previous button
+                prevArrow.addEventListener('click', () => {
+                    if (carousel.position > 0) {
+                        carousel.position--;
+                        updateCarousel();
+                    }
+                });
+                
+                // Initialize
+                updateCarousel();
+            });
+
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

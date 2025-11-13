@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Programs - Africa Schools Online</title>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --primary: #003366;
+            --secondary: #FFC107;
+            --accent: #20C997;
+        }
+        
+        body {
+            font-family: 'Public Sans', sans-serif;
+        }
+        
+        .program-card {
+            transition: all 0.3s ease;
+            border-radius: 8px;
+            overflow: hidden;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e2e8f0;
+        }
+        
+        .program-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .category-tab {
+            padding: 12px 20px;
+            border: none;
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .category-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(0, 51, 102, 0.8), rgba(0, 51, 102, 0.9)), 
+                        url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .program-image {
+            height: 120px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .program-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .program-card:hover .program-overlay {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm py-4">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-primary text-3xl">school</span>
+                <h2 class="text-primary text-lg font-bold">Africa Schools Online</h2>
+            </div>
+            <nav class="hidden md:flex gap-6">
+    <a href="index.html" class="text-gray-600 hover:text-primary transition-colors">Home</a>
+    <a href="universities.html" class="text-gray-600 hover:text-primary transition-colors">Universities</a>
+    <a href="test-prep.html" class="text-gray-600 hover:text-primary transition-colors">Test Prep</a>
+    <a href="programs.html" class="text-gray-600 hover:text-primary transition-colors">Programs</a>
+    <a href="about.html" class="text-gray-600 hover:text-primary transition-colors">About Us</a>
+    <a href="contact.html" class="text-primary font-medium">Contact</a> <!-- Current page gets primary color -->
+</nav>
+            <button class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-blue-800 transition-colors">
+                Apply Now
+            </button>
+        </div>
+    </header>
+
+    <!-- Page Header with Image -->
+    <section class="py-16 hero-section text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-3xl md:text-4xl font-black mb-4">Study Programs</h1>
+            <p class="text-lg max-w-2xl mx-auto mb-8">Find the perfect program from our 50+ partner universities worldwide</p>
+            <button class="bg-secondary text-primary px-6 py-3 rounded-lg font-bold hover:bg-yellow-500 transition-colors">
+                Explore Programs
+            </button>
+        </div>
+    </section>
+
+    <!-- Simple Filter Section -->
+    <section class="py-8 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-wrap gap-2 justify-center mb-6">
+                <button class="category-tab active" data-category="all">All Programs</button>
+                <button class="category-tab" data-category="business">Business</button>
+                <button class="category-tab" data-category="engineering">Engineering</button>
+                <button class="category-tab" data-category="computer">Computer Science</button>
+                <button class="category-tab" data-category="health">Health Sciences</button>
+                <button class="category-tab" data-category="humanities">Humanities</button>
+            </div>
+            
+            <div class="max-w-md mx-auto relative">
+                <input type="text" placeholder="Search programs..." class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                <span class="material-symbols-outlined absolute right-3 top-3 text-gray-400">search</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Grid -->
+    <section class="py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Business Programs -->
+                <div class="program-card" data-category="business">
+                    <div class="program-image" style="background-image: url('https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80')">
+                        <div class="program-overlay">
+                            <span class="bg-white text-primary px-4 py-2 rounded-lg font-bold">View Programs</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                                <span class="material-symbols-outlined text-blue-600">business_center</span>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg">Business Administration</h3>
+                                <p class="text-gray-600 text-sm">45 programs available</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 mb-4">Develop leadership skills and business acumen for global career success.</p>
+                        <div class="flex justify-between text-sm text-gray-600">
+                            <span>MBA, BBA, MSc</span>
+                            <span>12 countries</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Engineering Programs -->
+                <div class="program-card" data-category="engineering">
+                    <div class="program-image" style="background-image: url('https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80')">
+                        <div class="program-overlay">
+                            <span class="bg-white text-primary px-4 py-2 rounded-lg font-bold">View Programs</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                                <span class="material-symbols-outlined text-green-600">engineering</span>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg">Engineering</h3>
+                                <p class="text-gray-600 text-sm">38 programs available</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 mb-4">Mechanical, Electrical, Civil and Chemical engineering programs.</p>
+                        <div class="flex justify-between text-sm text-gray-600">
+                            <span>BEng, MEng, PhD</span>
+                            <span>8 countries</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Computer Science Programs -->
+                <div class="program-card" data-category="computer">
+                    <div class="program-image" style="background-image: url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80')">
+                        <div class="program-overlay">
+                            <span class="bg-white text-primary px-4 py-2 rounded-lg font-bold">View Programs</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                                <span class="material-symbols-outlined text-purple-600">computer</span>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg">Computer Science</h3>
+                                <p class="text-gray-600 text-sm">52 programs available</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 mb-4">AI, Data Science, Software Engineering and Cybersecurity programs.</p>
+                        <div class="flex justify-between text-sm text-gray-600">
+                            <span>BSc, MSc, PhD</span>
+                            <span>10 countries</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Health Sciences Programs -->
+                <div class="program-card" data-category="health">
+                    <div class="program-image" style="background-image: url('https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2071&q=80')">
+                        <div class="program-overlay">
+                            <span class="bg-white text-primary px-4 py-2 rounded-lg font-bold">View Programs</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center">
+                                <span class="material-symbols-outlined text-red-600">medical_services</span>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg">Health Sciences</h3>
+                                <p class="text-gray-600 text-sm">28 programs available</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 mb-4">Medicine, Nursing, Public Health and Pharmacy programs.</p>
+                        <div class="flex justify-between text-sm text-gray-600">
+                            <span>BSc, MSc, MD</span>
+                            <span>6 countries</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Humanities Programs -->
+                <div class="program-card" data-category="humanities">
+                    <div class="program-image" style="background-image: url('https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80')">
+                        <div class="program-overlay">
+                            <span class="bg-white text-primary px-4 py-2 rounded-lg font-bold">View Programs</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
+                                <span class="material-symbols-outlined text-yellow-600">menu_book</span>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg">Humanities & Social Sciences</h3>
+                                <p class="text-gray-600 text-sm">35 programs available</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 mb-4">Psychology, Sociology, International Relations and Education.</p>
+                        <div class="flex justify-between text-sm text-gray-600">
+                            <span>BA, MA, PhD</span>
+                            <span>9 countries</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Law Programs -->
+                <div class="program-card" data-category="humanities">
+                    <div class="program-image" style="background-image: url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80')">
+                        <div class="program-overlay">
+                            <span class="bg-white text-primary px-4 py-2 rounded-lg font-bold">View Programs</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center">
+                                <span class="material-symbols-outlined text-indigo-600">gavel</span>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg">Law & Legal Studies</h3>
+                                <p class="text-gray-600 text-sm">22 programs available</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 mb-4">International Law, Business Law and Human Rights programs.</p>
+                        <div class="flex justify-between text-sm text-gray-600">
+                            <span>LLB, LLM, JD</span>
+                            <span>7 countries</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Stats with Background Image -->
+    <section class="py-16 bg-primary text-white relative">
+        <div class="absolute inset-0 bg-black opacity-20"></div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                <div>
+                    <div class="text-3xl font-black mb-2">500+</div>
+                    <div class="text-blue-200">Programs Available</div>
+                </div>
+                <div>
+                    <div class="text-3xl font-black mb-2">50+</div>
+                    <div class="text-blue-200">Partner Universities</div>
+                </div>
+                <div>
+                    <div class="text-3xl font-black mb-2">15+</div>
+                    <div class="text-blue-200">Countries</div>
+                </div>
+                <div>
+                    <div class="text-3xl font-black mb-2">95%</div>
+                    <div class="text-blue-200">Admission Success</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section with Image -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row items-center gap-8">
+                <div class="lg:w-1/2">
+                    <img src="https://images.unsplash.com/photo-1521791055366-0d553872125f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80" 
+                         alt="Student consultation" 
+                         class="rounded-lg shadow-lg w-full">
+                </div>
+                <div class="lg:w-1/2 text-center lg:text-left">
+                    <h2 class="text-2xl font-black text-primary mb-4">Need Help Choosing?</h2>
+                    <p class="text-gray-600 mb-6">Our education advisors can help you find the perfect program based on your goals and background.</p>
+                    <button class="bg-primary text-white px-6 py-3 rounded-lg hover:bg-blue-800 transition-colors">
+                        Book Free Consultation
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <span class="material-symbols-outlined text-secondary">school</span>
+                        <h3 class="font-bold text-lg">Africa Schools Online</h3>
+                    </div>
+                    <p class="text-gray-400">Your gateway to world-class education opportunities across the globe.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Contact Us</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>info@africaschoolsonline.com</li>
+                        <li>+1 (234) 567-8900</li>
+                        <li>123 Education Ave, City, Country</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Home</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Universities</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Programs</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Test Prep</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 Africa Schools Online. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const categoryTabs = document.querySelectorAll('.category-tab');
+            const programCards = document.querySelectorAll('.program-card');
+            const searchInput = document.querySelector('input[type="text"]');
+            
+            // Category filter
+            categoryTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const category = this.getAttribute('data-category');
+                    
+                    // Update active tab
+                    categoryTabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Filter programs
+                    programCards.forEach(card => {
+                        if (category === 'all' || card.getAttribute('data-category') === category) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+            
+            // Simple search
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                
+                programCards.forEach(card => {
+                    const programName = card.querySelector('h3').textContent.toLowerCase();
+                    const programDescription = card.querySelector('p').textContent.toLowerCase();
+                    
+                    if (programName.includes(searchTerm) || programDescription.includes(searchTerm)) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
